@@ -1,6 +1,6 @@
 [project]
 name = "pymkv2"
-version = "2.3.2"
+version = "2.4.0"
 description = "A Python wrapper for mkvmerge. It provides support for muxing, splitting, linking, chapters, tags, and attachments through the use of mkvmerge."
 authors = [
     {name = "GitBib", email = "job@bnff.website"},
@@ -9,7 +9,7 @@ authors = [
 license = {text = "MIT"}
 readme = "README.md"
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
