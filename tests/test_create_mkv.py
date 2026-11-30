@@ -393,6 +393,32 @@ def test_mux_without_sys_stdout(
     assert MKVFile(get_path_test_file).mux(tmp_path / "out.mkv") == 0
 
 
+@pytest.mark.parametrize(
+    "mux_kwargs",
+    [
+        pytest.param({"silent": True}, id="silent"),
+        pytest.param({"silent": True, "ignore_warning": True}, id="silent-ignore-warning"),
+        pytest.param({"progress_handler": lambda _: None}, id="progress-handler"),
+    ],
+)
+def test_mux_failure_message_includes_mkvmerge_error(
+    capfd: pytest.CaptureFixture[str],
+    get_path_test_file: Path,
+    tmp_path: Path,
+    mux_kwargs: dict,
+) -> None:
+    source = tmp_path / "in.mkv"
+    shutil.copyfile(get_path_test_file, source)
+    mkv = MKVFile(source)
+    source.unlink()
+
+    with pytest.raises(ValueError, match=r"non-zero exit status 2") as exc_info:
+        mkv.mux(tmp_path / "out.mkv", **mux_kwargs)
+
+    assert "could not be opened for reading" in str(exc_info.value)
+    assert capfd.readouterr().out == ""
+
+
 def test_cleanup_removes_temp_chapters() -> None:
     mkv = MKVFile()
     atom = ChapterAtom(time_start="00:00:10.000", displays=[ChapterDisplay(string="Test")])
