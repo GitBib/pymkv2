@@ -15,7 +15,9 @@ NAME_CASES = [
     pytest.param("a\\b", "file.mkv_[1]_a_b", id="backslash"),
     pytest.param("..\\..\\x", "file.mkv_[1]_.._.._x", id="backslash-parent"),
     pytest.param("nul\0byte", "file.mkv_[1]_nul_byte", id="nul"),
-    pytest.param("..", "file.mkv_[1]_..", id="dotdot"),
+    pytest.param(".", "file.mkv_[1]", id="dot"),
+    pytest.param("..", "file.mkv_[1]", id="dotdot"),
+    pytest.param("...", "file.mkv_[1]", id="dots"),
     pytest.param("/", "file.mkv_[1]__", id="separator-only"),
 ]
 
