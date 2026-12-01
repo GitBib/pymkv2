@@ -677,6 +677,7 @@ class MKVTrack:
         # TODO: Should this be extension?
         if (not self.language and not self.extension) and self.track_name:
             extract_info_file += f"_{self.track_name}"
+        extract_info_file = extract_info_file.translate(str.maketrans("/\\\0", "___"))
         if output_path is None:
             output_path = f"{self.file_path}{extract_info_file}"
         else:
